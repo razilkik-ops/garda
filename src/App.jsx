@@ -19,18 +19,18 @@ const sizesByCategory = {
 };
 
 const products = [
-  { id: 1, name: 'Платье миди', price: 620, image: `${ASSETS}/product-black-dress.png`, category: 'Платья', color: 'Черный' },
-  { id: 2, name: 'Двубортный жакет', price: 890, image: `${ASSETS}/product-white-blazer.png`, category: 'Жакеты', color: 'Белый' },
-  { id: 3, name: 'Юбка плиссе', price: 560, image: `${ASSETS}/product-black-skirt.png`, category: 'Юбки', color: 'Черный' },
-  { id: 4, name: 'Топ асимметричный', price: 360, image: `${ASSETS}/product-black-dress.png`, category: 'Топы', color: 'Черный', position: '50% 18%' },
-  { id: 5, name: 'Брюки палаццо', price: 520, image: `${ASSETS}/product-black-suit.png`, category: 'Брюки', color: 'Черный', position: '50% 82%' },
-  { id: 6, name: 'Топ на одно плечо', price: 370, image: `${ASSETS}/product-white-blazer.png`, category: 'Топы', color: 'Белый', position: '50% 15%' },
-  { id: 7, name: 'Пиджак оверсайз', price: 690, image: `${ASSETS}/product-black-suit.png`, category: 'Жакеты', color: 'Черный', position: '50% 18%' },
-  { id: 8, name: 'Пальто классическое', price: 1150, image: `${ASSETS}/product-white-blazer.png`, category: 'Верхняя одежда', color: 'Белый' },
-  { id: 9, name: 'Платье драпированное', price: 590, image: `${ASSETS}/product-black-dress.png`, category: 'Платья', color: 'Черный', position: '50% 28%' },
-  { id: 10, name: 'Брюки прямые', price: 490, image: `${ASSETS}/product-white-trousers.png`, category: 'Брюки', color: 'Белый' },
-  { id: 11, name: 'Топ на бретелях', price: 290, image: `${ASSETS}/product-black-dress.png`, category: 'Топы', color: 'Черный', position: '50% 16%' },
-  { id: 12, name: 'Сумка Le Noir', price: 430, image: `${ASSETS}/product-black-bag.png`, category: 'Аксессуары', color: 'Черный' },
+  { id: 1, name: 'Платье миди', price: 620, image: `${ASSETS}/product-black-dress.webp`, category: 'Платья', color: 'Черный' },
+  { id: 2, name: 'Двубортный жакет', price: 890, image: `${ASSETS}/product-white-blazer.webp`, category: 'Жакеты', color: 'Белый' },
+  { id: 3, name: 'Юбка плиссе', price: 560, image: `${ASSETS}/product-black-skirt.webp`, category: 'Юбки', color: 'Черный' },
+  { id: 4, name: 'Топ асимметричный', price: 360, image: `${ASSETS}/product-black-dress.webp`, category: 'Топы', color: 'Черный', position: '50% 18%' },
+  { id: 5, name: 'Брюки палаццо', price: 520, image: `${ASSETS}/product-black-suit.webp`, category: 'Брюки', color: 'Черный', position: '50% 82%' },
+  { id: 6, name: 'Топ на одно плечо', price: 370, image: `${ASSETS}/product-white-blazer.webp`, category: 'Топы', color: 'Белый', position: '50% 15%' },
+  { id: 7, name: 'Пиджак оверсайз', price: 690, image: `${ASSETS}/product-black-suit.webp`, category: 'Жакеты', color: 'Черный', position: '50% 18%' },
+  { id: 8, name: 'Пальто классическое', price: 1150, image: `${ASSETS}/product-white-blazer.webp`, category: 'Верхняя одежда', color: 'Белый' },
+  { id: 9, name: 'Платье драпированное', price: 590, image: `${ASSETS}/product-black-dress.webp`, category: 'Платья', color: 'Черный', position: '50% 28%' },
+  { id: 10, name: 'Брюки прямые', price: 490, image: `${ASSETS}/product-white-trousers.webp`, category: 'Брюки', color: 'Белый' },
+  { id: 11, name: 'Топ на бретелях', price: 290, image: `${ASSETS}/product-black-dress.webp`, category: 'Топы', color: 'Черный', position: '50% 16%' },
+  { id: 12, name: 'Сумка Le Noir', price: 430, image: `${ASSETS}/product-black-bag.webp`, category: 'Аксессуары', color: 'Черный' },
 ].map((product, index) => ({
   ...product,
   sizes: sizesByCategory[product.category] || [],
@@ -249,7 +249,7 @@ function Home({ navigate, favorites, toggleFavorite }) {
   ];
   return <>
     <section className="hero">
-      <img src={`${ASSETS}/hero-editorial.png`} alt="Новая коллекция GARDA"/>
+      <img src={`${ASSETS}/hero-editorial.webp`} alt="Новая коллекция GARDA"/>
       <div className="hero-copy"><span>ВЕСНА / ЛЕТО 2026</span><h1>ИСКУССТВО<br/>ОДЕВАТЬСЯ</h1><p>Вневременные силуэты. Безупречное качество.<br/>Создано для женщин, которые задают свой стиль.</p><button className="black-button" onClick={() => navigate('catalog')}>СМОТРЕТЬ КАТАЛОГ</button></div>
     </section>
     <main className="site-width home-main">
@@ -257,7 +257,7 @@ function Home({ navigate, favorites, toggleFavorite }) {
       <SectionTitle title="ПОДБОРКА ДЛЯ ВАС" onClick={() => navigate('catalog')}/>
       <div className="home-product-grid">{products.slice(0,4).map(p => <ProductCard key={p.id} product={p} navigate={navigate} favorites={favorites} toggleFavorite={toggleFavorite}/>)}</div>
       <section className="collection-banner">
-        <img src={`${ASSETS}/product-white-blazer.png`} alt="Коллекция Le Noir et Blanc"/>
+        <img src={`${ASSETS}/product-white-blazer.webp`} alt="Коллекция Le Noir et Blanc"/>
         <div><span>КОЛЛЕКЦИЯ</span><h2>LE NOIR ET BLANC</h2><p>Контраст — это сила. Откройте для себя коллекцию,<br/>в которой чёрное и белое говорят на языке элегантности.</p><button className="outline-button" onClick={() => navigate('catalog')}>ОТКРЫТЬ КОЛЛЕКЦИЮ</button></div>
       </section>
       <SectionTitle title="НОВЫЕ ПОСТУПЛЕНИЯ" onClick={() => navigate('catalog')}/>
@@ -385,7 +385,7 @@ function ProductPage({ navigate, addToCart, favorites, toggleFavorite }) {
     </section>
     <section className="details-tabs"><div>{['Описание','Состав и уход','Доставка и возврат'].map(t=><button key={t} className={tab===t?'active':''} onClick={()=>setTab(t)}>{t}</button>)}</div><p>{tab==='Описание'?'Платье миди выполнено из мягкой струящейся ткани сатинового переплетения. Деликатный вырез-качели и тонкие бретели создают женственный силуэт. Идеально для вечерних выходов и особых событий.':tab==='Состав и уход'?'Полиэстер 78%, вискоза 22%. Деликатная химчистка. Не отбеливать и не сушить в барабане.':'Доставка по Беларуси — 1–3 рабочих дня. Возврат возможен в течение 14 дней.'}</p></section>
     <section className="benefits"><div><Waves/><h3>МЯГКАЯ ЛИНИЯ СИЛУЭТА</h3><p>Текучая ткань красиво ложится по фигуре.</p></div><div><Star/><h3>ПРЕМИАЛЬНАЯ ТКАНЬ</h3><p>Матовая сатиновая ткань дарит комфорт.</p></div><div><CoatHanger/><h3>АККУРАТНАЯ ПОСАДКА</h3><p>Продуманный крой и тонкие бретели.</p></div><div><Heart/><h3>УНИВЕРСАЛЬНЫЙ ОБРАЗ</h3><p>Для вечеров, свиданий и особых случаев.</p></div></section>
-    <section className="detail-banner"><img src={`${ASSETS}/hero-editorial.png`} alt="Элегантность в деталях"/><div><h2>ЭЛЕГАНТНОСТЬ<br/>В ДЕТАЛЯХ</h2><p>Создано для моментов,<br/>которые запоминаются.</p></div></section>
+    <section className="detail-banner"><img src={`${ASSETS}/hero-editorial.webp`} alt="Элегантность в деталях"/><div><h2>ЭЛЕГАНТНОСТЬ<br/>В ДЕТАЛЯХ</h2><p>Создано для моментов,<br/>которые запоминаются.</p></div></section>
     <h2 className="recommend-title">ВАМ ТАКЖЕ МОЖЕТ ПОНРАВИТЬСЯ</h2><div className="home-product-grid">{products.slice(1,5).map(p=><ProductCard key={p.id} product={p} navigate={navigate} favorites={favorites} toggleFavorite={toggleFavorite}/>)}</div>
     <Newsletter/><FooterWithoutNewsletter navigate={navigate}/>
   </main>;
@@ -401,7 +401,7 @@ function InformationPage({ type, navigate }) {
       <h1>{page.title}</h1>
       <p>{page.lead}</p>
     </header>
-    {type === 'brand' && <section className="brand-editorial"><img src={`${ASSETS}/hero-editorial.png`} alt="Коллекция GARDA"/><div><span>НАША ФИЛОСОФИЯ</span><h2>ОДЕЖДА,<br/>КОТОРАЯ ЖИВЁТ<br/>ВМЕСТЕ С ВАМИ</h2><p>Женственные линии, тактильные ткани и свобода движения — основа каждой коллекции GARDA.</p></div></section>}
+    {type === 'brand' && <section className="brand-editorial"><img src={`${ASSETS}/hero-editorial.webp`} alt="Коллекция GARDA"/><div><span>НАША ФИЛОСОФИЯ</span><h2>ОДЕЖДА,<br/>КОТОРАЯ ЖИВЁТ<br/>ВМЕСТЕ С ВАМИ</h2><p>Женственные линии, тактильные ткани и свобода движения — основа каждой коллекции GARDA.</p></div></section>}
     <article className={`information-content ${type === 'offer' ? 'legal-long' : ''}`}>
       {page.sections.map((section, index) => <section key={section.title}>
         <span>{String(index + 1).padStart(2, '0')}</span>
@@ -468,7 +468,7 @@ export function App() {
   const getPage = () => (window.location.hash.replace('#/','').split('?')[0] || 'home');
   const initial = getPage();
   const [page,setPage] = useState(initial);
-  const [cart,setCart] = useState(() => { try { return JSON.parse(localStorage.getItem('garda-cart') || '[]'); } catch { return []; } });
+  const [cart,setCart] = useState(() => { try { const saved = JSON.parse(localStorage.getItem('garda-cart') || '[]'); return Array.isArray(saved) ? saved.map(item => ({...item, image: products.find(product => product.id === item.id)?.image || item.image})) : []; } catch { return []; } });
   const [cartOpen,setCartOpen] = useState(false); const [checkoutOpen,setCheckoutOpen] = useState(false);
   const [favorites,setFavorites] = useState(() => { try { return JSON.parse(localStorage.getItem('garda-favorites-v2') || '[1]'); } catch { return [1]; } });
   const [notification,setNotification] = useState(null);
