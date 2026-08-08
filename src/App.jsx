@@ -6,7 +6,7 @@ import {
   CaretDown, MagnifyingGlassPlus,
 } from '@phosphor-icons/react';
 
-const ASSETS = '/assets/generated';
+const ASSETS = `${import.meta.env.BASE_URL}assets/generated`;
 
 const sizesByCategory = {
   'Платья': ['XS', 'S', 'M', 'L'],
