@@ -3,7 +3,8 @@ import {
   ArrowLeft, ArrowRight, Bag,
   Heart, List, Minus, Plus, Ruler, Truck,
   X, ArrowCounterClockwise, CoatHanger, Star, Waves, CheckCircle,
-  CaretDown, MagnifyingGlassPlus,
+  CaretDown, MagnifyingGlassPlus, ChatCircleDots, Phone, WhatsappLogo,
+  EnvelopeSimple,
 } from '@phosphor-icons/react';
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/generated`;
@@ -35,7 +36,7 @@ const products = [
   ...product,
   sizes: sizesByCategory[product.category] || [],
   collections: [
-    index < 8 ? 'Le Noir et Blanc' : 'Весна / Лето 2026',
+    index < 8 ? 'Осень / Зима 2026' : 'Весна / Лето 2026',
     ...(index % 3 === 0 ? ['Бестселлеры'] : []),
   ],
 }));
@@ -47,14 +48,9 @@ const PRICE_GAP = 10;
 
 const catalogMenu = [
   ['Платья', 'Платья'],
-  ['Кардиганы, жакеты', 'Жакеты'],
-  ['Костюмы', 'Жакеты'],
-  ['Корсеты', 'Топы'],
-  ['Брюки', 'Брюки'],
-  ['Юбки', 'Юбки'],
   ['Блузки', 'Топы'],
-  ['Пижамы', 'Топы'],
-  ['Рубашки', 'Верхняя одежда'],
+  ['Жакеты', 'Жакеты'],
+  ['Юбки и брюки', 'Юбки|Брюки'],
 ];
 
 const buyerMenu = [
@@ -83,10 +79,10 @@ const informationPages = {
     title: 'ДОСТАВКА И ОПЛАТА',
     lead: 'Заказы на сайте принимаются круглосуточно. Ежедневно с 10:00 до 20:00 менеджер подтверждает состав заказа, способ оплаты и адрес доставки.',
     sections: [
-      { title: 'Доставка по Гродно', paragraphs: ['Курьерская доставка выполняется, как правило, в течение одного дня после подтверждения заказа. Стоимость — от 10 до 15 BYN в зависимости от адреса. Также доступен самовывоз и примерка по предварительному согласованию.'] },
+      { title: 'Доставка по Гродно', paragraphs: ['Курьерская доставка выполняется, как правило, в течение одного дня после подтверждения заказа. Стоимость — от 10 до 15 BYN в зависимости от адреса. Самовывоз доступен по адресу: г. Гродно, ул. Гаражная, 6.'] },
       { title: 'Доставка по Беларуси', paragraphs: ['Отправляем заказы РУП «Белпочта». Обычная доставка занимает ориентировочно 2–3 рабочих дня, курьерская — 1–2 рабочих дня. Стоимость рассчитывается по тарифам перевозчика.'] },
       { title: 'Доставка в Россию', paragraphs: ['Заказы отправляются службой СДЭК. Ориентировочный срок — от 2 до 14 рабочих дней, стоимость рассчитывается по тарифам службы доставки.'] },
-      { title: 'Оплата', bullets: ['ЕРИП или банковская карта — после подтверждения заказа менеджером.', 'Наличными или картой при получении — когда такой способ доступен для выбранной доставки.', 'Итоговая стоимость и доступные способы оплаты подтверждаются до отправки заказа.'] },
+      { title: 'Оплата', bullets: ['ЕРИП или банковская карта — после подтверждения заказа менеджером.', 'Оплата наличными при получении доступна только покупателям из Гродно.', 'Для доставки по Беларуси доступен наложенный платёж.', 'Итоговая стоимость и доступные способы оплаты подтверждаются до отправки заказа.'] },
     ],
   },
   returns: {
@@ -144,7 +140,7 @@ function Header({ navigate, cartCount, favoriteCount, onCart }) {
   const [mobileSection, setMobileSection] = useState('');
   const go = page => { navigate(page); setMenuOpen(false); setMobileSection(''); requestAnimationFrame(() => document.activeElement?.blur?.()); };
   return <>
-    <div className="delivery-bar">БЕСПЛАТНАЯ ДОСТАВКА ПО БЕЛАРУСИ</div>
+    <div className="delivery-bar">ДОСТАВКА ПО БЕЛАРУСИ И РОССИИ</div>
     <header className="header">
       <button className="mobile-icon" aria-label="Меню" onClick={() => setMenuOpen(true)}><List size={24}/></button>
       <button className="wordmark" onClick={() => go('home')}>GARDA</button>
@@ -228,6 +224,34 @@ function Newsletter() {
   </section>;
 }
 
+function QuickContact() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const closeOnEscape = event => event.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, []);
+
+  return <aside className={`quick-contact${open ? ' open' : ''}`}>
+    {open && <div className="quick-contact-panel" id="quick-contact-panel" role="dialog" aria-label="Быстрая связь с GARDA">
+      <button className="quick-contact-close" aria-label="Закрыть способы связи" onClick={() => setOpen(false)}><X size={18}/></button>
+      <span>БЫСТРАЯ СВЯЗЬ</span>
+      <h2>МЫ РЯДОМ</h2>
+      <p>Поможем подобрать размер, оформить заказ или ответим на вопрос.</p>
+      <div className="quick-contact-links">
+        <a href="https://wa.me/375447900359" target="_blank" rel="noreferrer"><WhatsappLogo size={22} weight="light"/><span><strong>WhatsApp</strong><small>Написать консультанту</small></span></a>
+        <a href="tel:+375447900359"><Phone size={22} weight="light"/><span><strong>Позвонить</strong><small>+375 44 790 03 59</small></span></a>
+        <a href="mailto:garderobnaya11@gmail.com"><EnvelopeSimple size={22} weight="light"/><span><strong>E-mail</strong><small>Ответим в рабочее время</small></span></a>
+      </div>
+      <small className="quick-contact-hours">ЕЖЕДНЕВНО · 11:00–21:00</small>
+    </div>}
+    <button className="quick-contact-trigger" aria-expanded={open} aria-controls="quick-contact-panel" aria-label={open ? 'Закрыть быструю связь' : 'Открыть быструю связь'} onClick={() => setOpen(value => !value)}>
+      {open ? <X size={23}/> : <ChatCircleDots size={24} weight="light"/>}<span>{open ? 'ЗАКРЫТЬ' : 'СВЯЗАТЬСЯ'}</span>
+    </button>
+  </aside>;
+}
+
 function Footer() {
   const columns = [
     ['ПОКУПАТЕЛЯМ', 'Доставка и оплата', 'Возврат и обмен', 'Таблица размеров', 'Уход за изделиями', 'Подарочные карты'],
@@ -245,20 +269,23 @@ function Footer() {
 
 function Home({ navigate, favorites, toggleFavorite }) {
   const categories = [
-    ['ПЛАТЬЯ', products[0]], ['КОСТЮМЫ', products[6]], ['ВЕЧЕРНИЕ ОБРАЗЫ', products[3]], ['ЖАКЕТЫ', products[1]],
+    ['ПЛАТЬЯ', 'Платья', products[0], 'Платья'],
+    ['БЛУЗКИ', 'Блузки', products[5], 'Топы'],
+    ['ЖАКЕТЫ', 'Жакеты', products[6], 'Жакеты'],
+    ['ЮБКИ И БРЮКИ', 'Юбки и брюки', products[2], 'Юбки|Брюки'],
   ];
   return <>
     <section className="hero">
       <img src={`${ASSETS}/hero-editorial.webp`} alt="Новая коллекция GARDA"/>
-      <div className="hero-copy"><span>ВЕСНА / ЛЕТО 2026</span><h1>ИСКУССТВО<br/>ОДЕВАТЬСЯ</h1><p>Вневременные силуэты. Безупречное качество.<br/>Создано для женщин, которые задают свой стиль.</p><button className="black-button" onClick={() => navigate('catalog')}>СМОТРЕТЬ КАТАЛОГ</button></div>
+      <div className="hero-copy"><span>ОСЕНЬ — ЗИМА 2026</span><h1>ИСКУССТВО<br/>ОДЕВАТЬСЯ</h1><p>В нашей одежде мир подстраивается.</p><div className="hero-actions"><button className="black-button" onClick={() => navigate('catalog')}>СМОТРЕТЬ КАТАЛОГ</button><button className="hero-wholesale-button" onClick={() => navigate('wholesale')}>ОПТОВИКАМ</button></div></div>
     </section>
     <main className="site-width home-main">
-      <section className="category-grid">{categories.map(([name, p]) => <button key={name} onClick={() => navigate('catalog')}><img src={p.image} alt="" style={{objectPosition:p.position || '50% 30%'}}/><span>{name}</span></button>)}</section>
+      <section className="category-grid">{categories.map(([name, routeName, p, category]) => <button key={name} onClick={() => navigate(catalogRoute(routeName, category))}><img src={p.image} alt="" style={{objectPosition:p.position || '50% 30%'}}/><span>{name}</span></button>)}</section>
       <SectionTitle title="ПОДБОРКА ДЛЯ ВАС" onClick={() => navigate('catalog')}/>
       <div className="home-product-grid">{products.slice(0,4).map(p => <ProductCard key={p.id} product={p} navigate={navigate} favorites={favorites} toggleFavorite={toggleFavorite}/>)}</div>
       <section className="collection-banner">
-        <img src={`${ASSETS}/product-white-blazer.webp`} alt="Коллекция Le Noir et Blanc"/>
-        <div><span>КОЛЛЕКЦИЯ</span><h2>LE NOIR ET BLANC</h2><p>Контраст — это сила. Откройте для себя коллекцию,<br/>в которой чёрное и белое говорят на языке элегантности.</p><button className="outline-button" onClick={() => navigate('catalog')}>ОТКРЫТЬ КОЛЛЕКЦИЮ</button></div>
+        <img src={`${ASSETS}/product-white-blazer.webp`} alt="Коллекция Осень — Зима 2026"/>
+        <div><span>КОЛЛЕКЦИЯ</span><h2>ОСЕНЬ — ЗИМА 2026</h2><p>Выразительные силуэты и продуманные фактуры<br/>для холодного сезона и многослойных образов.</p><button className="outline-button" onClick={() => navigate('catalog?name=Осень%20%2F%20Зима%202026')}>ОТКРЫТЬ КОЛЛЕКЦИЮ</button></div>
       </section>
       <SectionTitle title="НОВЫЕ ПОСТУПЛЕНИЯ" onClick={() => navigate('catalog')}/>
       <div className="home-product-grid">{products.slice(4,8).map(p => <ProductCard key={p.id} product={p} navigate={navigate} favorites={favorites} toggleFavorite={toggleFavorite}/>)}</div>
@@ -281,20 +308,24 @@ function FooterWithoutNewsletter({ navigate }) {
 
 function SectionTitle({ title, onClick }) { return <div className="section-title"><h2>{title}</h2><button onClick={onClick}>СМОТРЕТЬ ВСЕ</button></div>; }
 
-function Filters({ activeCats, setActiveCats, sizes, setSizes, color, setColor, priceMin, setPriceMin, priceMax, setPriceMax, collections, setCollections }) {
-  const cats = ['Платья', 'Жакеты', 'Брюки', 'Юбки', 'Топы', 'Верхняя одежда', 'Аксессуары'];
-  const toggleCat = c => setActiveCats(activeCats.includes(c) ? activeCats.filter(x => x !== c) : [...activeCats, c]);
+function Filters({ activeCats, setActiveCats, sizes, setSizes, colors, setColors, priceMin, setPriceMin, priceMax, setPriceMax, collections, setCollections }) {
+  const cats = catalogMenu.map(([label, value]) => ({ label, values: value.split('|') }));
+  const toggleCat = values => {
+    const selected = values.every(value => activeCats.includes(value));
+    setActiveCats(selected ? activeCats.filter(value => !values.includes(value)) : [...new Set([...activeCats, ...values])]);
+  };
   const toggleSize = size => setSizes(sizes.includes(size) ? sizes.filter(x => x !== size) : [...sizes, size]);
+  const toggleColor = color => setColors(colors.includes(color) ? colors.filter(item => item !== color) : [...colors, color]);
   const toggleCollection = collection => setCollections(collections.includes(collection) ? collections.filter(x => x !== collection) : [...collections, collection]);
   const minPosition = ((priceMin - PRICE_FLOOR) / (PRICE_CEILING - PRICE_FLOOR)) * 100;
   const maxPosition = ((priceMax - PRICE_FLOOR) / (PRICE_CEILING - PRICE_FLOOR)) * 100;
   return <aside className="filters">
     <h3>ФИЛЬТРЫ</h3>
-    <FilterGroup title="КАТЕГОРИЯ">{cats.map(c => <label key={c}><input type="checkbox" checked={activeCats.includes(c)} onChange={() => toggleCat(c)}/><span>{c}</span></label>)}</FilterGroup>
+    <FilterGroup title="КАТЕГОРИЯ">{cats.map(({label, values}) => <label key={label}><input type="checkbox" checked={values.every(value => activeCats.includes(value))} onChange={() => toggleCat(values)}/><span>{label}</span></label>)}</FilterGroup>
     <FilterGroup title="РАЗМЕР">{['XS','S','M','L','XL'].map(s => <label key={s}><input type="checkbox" checked={sizes.includes(s)} onChange={() => toggleSize(s)}/><span>{s}</span></label>)}</FilterGroup>
-    <FilterGroup title="ЦВЕТ">{['Черный','Белый'].map(c => <label key={c}><input type="checkbox" checked={color===c} onChange={()=>setColor(color===c?'':c)}/><i className={c==='Черный'?'swatch black':'swatch white'}></i><span>{c}</span></label>)}</FilterGroup>
+    <FilterGroup title="ЦВЕТ">{['Черный','Белый'].map(c => <label key={c}><input type="checkbox" checked={colors.includes(c)} onChange={()=>toggleColor(c)}/><i className={c==='Черный'?'swatch black':'swatch white'}></i><span>{c}</span></label>)}</FilterGroup>
     <FilterGroup title="ЦЕНА, BYN"><div className="price-boxes"><input aria-label="Минимальная цена, точное значение" type="number" min={PRICE_FLOOR} max={priceMax-PRICE_GAP} step="10" value={priceMin} onChange={e=>setPriceMin(Math.min(Math.max(Number(e.target.value),PRICE_FLOOR),priceMax-PRICE_GAP))}/><i>—</i><input aria-label="Максимальная цена, точное значение" type="number" min={priceMin+PRICE_GAP} max={PRICE_CEILING} step="10" value={priceMax} onChange={e=>setPriceMax(Math.max(Math.min(Number(e.target.value),PRICE_CEILING),priceMin+PRICE_GAP))}/></div><div className="dual-range"><div className="range-base"></div><div className="range-selected" style={{left:`${minPosition}%`,right:`${100-maxPosition}%`}}></div><input aria-label="Минимальная цена" className="range-input range-min" type="range" min={PRICE_FLOOR} max={PRICE_CEILING} step="10" value={priceMin} onChange={e=>setPriceMin(Math.min(Number(e.target.value),priceMax-PRICE_GAP))}/><input aria-label="Максимальная цена" className="range-input range-max" type="range" min={PRICE_FLOOR} max={PRICE_CEILING} step="10" value={priceMax} onChange={e=>setPriceMax(Math.max(Number(e.target.value),priceMin+PRICE_GAP))}/></div></FilterGroup>
-    <FilterGroup title="КОЛЛЕКЦИЯ">{['Le Noir et Blanc','Весна / Лето 2026','Бестселлеры'].map(c=><label key={c}><input type="checkbox" checked={collections.includes(c)} onChange={() => toggleCollection(c)}/><span>{c}</span></label>)}</FilterGroup>
+    <FilterGroup title="КОЛЛЕКЦИЯ">{['Осень / Зима 2026','Весна / Лето 2026','Бестселлеры'].map(c=><label key={c}><input type="checkbox" checked={collections.includes(c)} onChange={() => toggleCollection(c)}/><span>{c}</span></label>)}</FilterGroup>
   </aside>;
 }
 
@@ -307,31 +338,43 @@ function Catalog({ navigate, favorites, toggleFavorite }) {
   const readCategory = () => {
     const query = window.location.hash.split('?')[1] || '';
     const params = new URLSearchParams(query);
-    return { category: params.get('category') || '', name: params.get('name') || '' };
+    return { categories: (params.get('category') || '').split('|').filter(Boolean), name: params.get('name') || '' };
   };
   const initialCategory = readCategory();
-  const [cats, setCats] = useState(initialCategory.category ? [initialCategory.category] : []); const [catalogName, setCatalogName] = useState(initialCategory.name); const [sizes, setSizes] = useState([]); const [color, setColor] = useState(''); const [priceMin, setPriceMin] = useState(PRICE_FLOOR); const [priceMax, setPriceMax] = useState(PRICE_CEILING); const [collections, setCollections] = useState([]); const [sort, setSort] = useState('popular'); const [mobileFilters, setMobileFilters] = useState(false);
+  const [cats, setCats] = useState(initialCategory.categories); const [catalogName, setCatalogName] = useState(initialCategory.name); const [sizes, setSizes] = useState([]); const [colors, setColors] = useState([]); const [priceMin, setPriceMin] = useState(PRICE_FLOOR); const [priceMax, setPriceMax] = useState(PRICE_CEILING); const [collections, setCollections] = useState([]); const [sort, setSort] = useState('popular'); const [mobileFilters, setMobileFilters] = useState(false);
+  const [appliedFilters, setAppliedFilters] = useState(() => ({ cats: initialCategory.categories, sizes: [], colors: [], priceMin: PRICE_FLOOR, priceMax: PRICE_CEILING, collections: [] }));
   useEffect(() => {
-    const syncCategory = () => { const next = readCategory(); setCats(next.category ? [next.category] : []); setCatalogName(next.name); };
+    const syncCategory = () => { const next = readCategory(); setCats(next.categories); setAppliedFilters(current => ({ ...current, cats: next.categories })); setCatalogName(next.name); };
     window.addEventListener('hashchange', syncCategory);
     return () => window.removeEventListener('hashchange', syncCategory);
   }, []);
+  const matchesFilters = (product, filters) => (!filters.cats.length || filters.cats.includes(product.category)) && (!filters.sizes.length || filters.sizes.some(size => product.sizes.includes(size))) && (!filters.colors.length || filters.colors.includes(product.color)) && product.price >= filters.priceMin && product.price <= filters.priceMax && (!filters.collections.length || filters.collections.some(collection => product.collections.includes(collection)));
+  const previewCount = useMemo(() => products.filter(product => matchesFilters(product, { cats, sizes, colors, priceMin, priceMax, collections })).length, [cats, sizes, colors, priceMin, priceMax, collections]);
   const shown = useMemo(() => {
-    let list = products.filter(p => (!cats.length || cats.includes(p.category)) && (!sizes.length || sizes.some(size => p.sizes.includes(size))) && (!color || p.color === color) && p.price >= priceMin && p.price <= priceMax && (!collections.length || collections.some(collection => p.collections.includes(collection))));
+    let list = products.filter(product => matchesFilters(product, appliedFilters));
     if (sort === 'low') list = [...list].sort((a,b)=>a.price-b.price);
     if (sort === 'high') list = [...list].sort((a,b)=>b.price-a.price);
     return list;
-  }, [cats,sizes,color,priceMin,priceMax,collections,sort]);
+  }, [appliedFilters,sort]);
+  const resetFilters = () => { setCats([]); setSizes([]); setColors([]); setPriceMin(PRICE_FLOOR); setPriceMax(PRICE_CEILING); setCollections([]); };
+  const resetAndApplyFilters = () => { resetFilters(); setAppliedFilters({ cats: [], sizes: [], colors: [], priceMin: PRICE_FLOOR, priceMax: PRICE_CEILING, collections: [] }); };
+  const selectedCategoryCount = catalogMenu.filter(([, value]) => value.split('|').every(category => appliedFilters.cats.includes(category))).length;
+  const activeFilterCount = selectedCategoryCount + appliedFilters.sizes.length + appliedFilters.colors.length + appliedFilters.collections.length + (appliedFilters.priceMin !== PRICE_FLOOR || appliedFilters.priceMax !== PRICE_CEILING ? 1 : 0);
+  const applyFilters = ({ scrollToResults = false } = {}) => {
+    setAppliedFilters({ cats: [...cats], sizes: [...sizes], colors: [...colors], priceMin, priceMax, collections: [...collections] });
+    setMobileFilters(false);
+    if (scrollToResults) requestAnimationFrame(() => document.querySelector('.catalog-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
   return <main className="site-width catalog-page">
     <div className="breadcrumbs">Главная&nbsp;&nbsp;/&nbsp;&nbsp;Каталог{catalogName ? <>&nbsp;&nbsp;/&nbsp;&nbsp;{catalogName}</> : null}</div>
     <h1>{catalogName ? catalogName.toUpperCase() : 'КАТАЛОГ'}</h1><p className="catalog-intro">Утончённая классика и современные силуэты для безупречного гардероба.</p>
-    <div className="catalog-toolbar-mobile"><button onClick={()=>setMobileFilters(true)}>ФИЛЬТРЫ <List/></button><select value={sort} onChange={e=>setSort(e.target.value)}><option value="popular">По популярности</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option></select></div>
+    <div className="catalog-toolbar-mobile"><button onClick={()=>setMobileFilters(true)}>ФИЛЬТРЫ {activeFilterCount > 0 && <span className="filter-count">{activeFilterCount}</span>} <List/></button><select value={sort} onChange={e=>setSort(e.target.value)}><option value="popular">По популярности</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option></select></div>
     <div className="catalog-layout">
-      <div className={mobileFilters ? 'mobile-filter-panel open' : 'mobile-filter-panel'}><button className="close" onClick={()=>setMobileFilters(false)}><X/></button><Filters activeCats={cats} setActiveCats={setCats} sizes={sizes} setSizes={setSizes} color={color} setColor={setColor} priceMin={priceMin} setPriceMin={setPriceMin} priceMax={priceMax} setPriceMax={setPriceMax} collections={collections} setCollections={setCollections}/></div>
-      <Filters activeCats={cats} setActiveCats={setCats} sizes={sizes} setSizes={setSizes} color={color} setColor={setColor} priceMin={priceMin} setPriceMin={setPriceMin} priceMax={priceMax} setPriceMax={setPriceMax} collections={collections} setCollections={setCollections}/>
+      <div className={mobileFilters ? 'mobile-filter-panel open' : 'mobile-filter-panel'}><button className="close" aria-label="Закрыть фильтры" onClick={()=>setMobileFilters(false)}><X/></button><Filters activeCats={cats} setActiveCats={setCats} sizes={sizes} setSizes={setSizes} colors={colors} setColors={setColors} priceMin={priceMin} setPriceMin={setPriceMin} priceMax={priceMax} setPriceMax={setPriceMax} collections={collections} setCollections={setCollections}/><div className="mobile-filter-actions"><button className="mobile-filter-reset" onClick={resetFilters}>СБРОСИТЬ</button><button className="mobile-filter-apply" onClick={()=>applyFilters({scrollToResults:true})}>ПРИМЕНИТЬ · {previewCount}</button></div></div>
+      <div className="desktop-filter-shell"><Filters activeCats={cats} setActiveCats={setCats} sizes={sizes} setSizes={setSizes} colors={colors} setColors={setColors} priceMin={priceMin} setPriceMin={setPriceMin} priceMax={priceMax} setPriceMax={setPriceMax} collections={collections} setCollections={setCollections}/><div className="desktop-filter-actions"><button className="desktop-filter-reset" onClick={resetFilters}>СБРОСИТЬ</button><button className="desktop-filter-apply" onClick={()=>applyFilters()}>ПРИМЕНИТЬ · {previewCount}</button></div></div>
       <section className="catalog-results">
         <div className="catalog-toolbar"><span>Показано {shown.length} товаров</span><label>Сортировка: <select value={sort} onChange={e=>setSort(e.target.value)}><option value="popular">По популярности</option><option value="low">Сначала дешевле</option><option value="high">Сначала дороже</option></select></label></div>
-        {shown.length ? <div className="catalog-grid">{shown.map(p=><ProductCard key={p.id} product={p} navigate={navigate} favorites={favorites} toggleFavorite={toggleFavorite}/>)}</div> : <div className="empty">Ничего не найдено.<button onClick={()=>{setCats([]);setSizes([]);setColor('');setPriceMin(PRICE_FLOOR);setPriceMax(PRICE_CEILING);setCollections([])}}>Сбросить фильтры</button></div>}
+        {shown.length ? <div className="catalog-grid">{shown.map(p=><ProductCard key={p.id} product={p} navigate={navigate} favorites={favorites} toggleFavorite={toggleFavorite}/>)}</div> : <div className="empty">Ничего не найдено.<button onClick={resetAndApplyFilters}>Сбросить фильтры</button></div>}
         <div className="pagination"><button><ArrowLeft/></button><button className="active">1</button><button>2</button><button>3</button><button><ArrowRight/></button></div>
       </section>
     </div>
@@ -408,7 +451,7 @@ function InformationPage({ type, navigate }) {
         <div><h2>{section.title}</h2>{section.paragraphs?.map(p => <p key={p}>{p}</p>)}{section.bullets && <ul>{section.bullets.map(item => <li key={item}>{item}</li>)}</ul>}</div>
       </section>)}
     </article>
-    <section className="information-contact"><div><span>ОСТАЛИСЬ ВОПРОСЫ?</span><h2>МЫ РЯДОМ</h2></div><p>Напишите нам на <strong>garderobnaya11@gmail.com</strong><br/>или позвоните по номеру <strong>+375 29 780 93 96</strong></p><button className="outline-button" onClick={() => navigate('contacts')}>ВСЕ КОНТАКТЫ</button></section>
+    <section className="information-contact"><div><span>ОСТАЛИСЬ ВОПРОСЫ?</span><h2>МЫ РЯДОМ</h2></div><p>Напишите нам на <strong>garderobnaya11@gmail.com</strong><br/>или позвоните: <a href="tel:+375447900359"><strong>+375 44 790 03 59 — Ольга</strong></a></p><button className="outline-button" onClick={() => navigate('contacts')}>ВСЕ КОНТАКТЫ</button></section>
     <Newsletter/><FooterWithoutNewsletter navigate={navigate}/>
   </main>;
 }
@@ -438,11 +481,14 @@ function CartDrawer({ open, onClose, cart, setCart, onCheckout }) {
 function CheckoutOverlay({ open, onClose, cart, onComplete }) {
   const [delivery, setDelivery] = useState('courier');
   const [payment, setPayment] = useState('card');
+  const [city, setCity] = useState('');
   const [complete, setComplete] = useState(false);
   const [order, setOrder] = useState('');
   const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const shipping = delivery === 'courier' && subtotal < 200 ? 15 : 0;
+  const cashAvailable = delivery === 'pickup' || city.trim().toLocaleLowerCase('ru').includes('гродно');
   useEffect(() => { if (!open) setComplete(false); }, [open]);
+  useEffect(() => { if (payment === 'cash' && !cashAvailable) setPayment('cod'); }, [cashAvailable, payment]);
   if (!open) return null;
   const submit = e => {
     e.preventDefault();
@@ -455,8 +501,8 @@ function CheckoutOverlay({ open, onClose, cart, onComplete }) {
       <div className="checkout-main"><button className="checkout-back" onClick={onClose}><ArrowLeft/> ВЕРНУТЬСЯ В КОРЗИНУ</button><h1>ОФОРМЛЕНИЕ ЗАКАЗА</h1>
         <form id="checkout-form" onSubmit={submit}>
           <fieldset><legend>01&nbsp;&nbsp;КОНТАКТНЫЕ ДАННЫЕ</legend><div className="checkout-fields"><label>Имя<input name="name" required placeholder="Ваше имя"/></label><label>Телефон<input name="phone" required type="tel" placeholder="+375 29 000 00 00"/></label><label className="wide">E-mail<input name="email" required type="email" placeholder="name@example.com"/></label></div></fieldset>
-          <fieldset><legend>02&nbsp;&nbsp;СПОСОБ ДОСТАВКИ</legend><div className="choice-grid"><label className={delivery==='courier'?'selected':''}><input type="radio" name="delivery" value="courier" checked={delivery==='courier'} onChange={()=>setDelivery('courier')}/><span>Курьером<small>1–3 рабочих дня</small></span><strong>{subtotal>=200?'Бесплатно':'15 BYN'}</strong></label><label className={delivery==='pickup'?'selected':''}><input type="radio" name="delivery" value="pickup" checked={delivery==='pickup'} onChange={()=>setDelivery('pickup')}/><span>Самовывоз<small>г. Гродно, ул. Стефана Батория, 8</small></span><strong>Бесплатно</strong></label></div>{delivery==='courier'&&<div className="checkout-fields address"><label className="wide">Адрес<input name="address" required placeholder="Город, улица, дом, квартира"/></label></div>}</fieldset>
-          <fieldset><legend>03&nbsp;&nbsp;ОПЛАТА</legend><div className="choice-grid"><label className={payment==='card'?'selected':''}><input type="radio" name="payment" checked={payment==='card'} onChange={()=>setPayment('card')}/><span>Банковской картой<small>После подтверждения заказа</small></span></label><label className={payment==='cash'?'selected':''}><input type="radio" name="payment" checked={payment==='cash'} onChange={()=>setPayment('cash')}/><span>При получении<small>Картой или наличными</small></span></label></div></fieldset>
+          <fieldset><legend>02&nbsp;&nbsp;СПОСОБ ДОСТАВКИ</legend><div className="choice-grid"><label className={delivery==='courier'?'selected':''}><input type="radio" name="delivery" value="courier" checked={delivery==='courier'} onChange={()=>setDelivery('courier')}/><span>Курьером<small>1–3 рабочих дня</small></span><strong>{subtotal>=200?'Бесплатно':'15 BYN'}</strong></label><label className={delivery==='pickup'?'selected':''}><input type="radio" name="delivery" value="pickup" checked={delivery==='pickup'} onChange={()=>setDelivery('pickup')}/><span>Самовывоз<small>г. Гродно, ул. Гаражная, 6</small></span><strong>Бесплатно</strong></label></div>{delivery==='courier'&&<div className="checkout-fields address"><label className="wide">Город<input name="city" required value={city} onChange={event=>setCity(event.target.value)} placeholder="Например, Гродно"/></label><label className="wide">Адрес<input name="address" required placeholder="Улица, дом, квартира"/></label></div>}</fieldset>
+          <fieldset><legend>03&nbsp;&nbsp;ОПЛАТА</legend><div className="choice-grid payment-grid"><label className={payment==='card'?'selected':''}><input type="radio" name="payment" value="card" checked={payment==='card'} onChange={()=>setPayment('card')}/><span>Банковской картой<small>После подтверждения заказа</small></span></label><label className={`${payment==='cash'?'selected ':''}${!cashAvailable?'disabled':''}`}><input type="radio" name="payment" value="cash" disabled={!cashAvailable} checked={payment==='cash'} onChange={()=>setPayment('cash')}/><span>Наличными при получении<small>{cashAvailable?'Доступно для заказа по Гродно':'Только для жителей Гродно'}</small></span></label><label className={payment==='cod'?'selected':''}><input type="radio" name="payment" value="cod" checked={payment==='cod'} onChange={()=>setPayment('cod')}/><span>Наложенный платёж<small>Оплата при получении отправления</small></span></label></div></fieldset>
         </form>
       </div>
       <aside className="checkout-summary"><h2>ВАШ ЗАКАЗ</h2><div className="checkout-items">{cart.map((item,i)=><div key={`${item.id}-${i}`}><img src={item.image} alt=""/><span>{item.name}<small>Размер {item.size} · {item.qty} шт.</small></span><strong>{money(item.price*item.qty)}</strong></div>)}</div><div className="summary-lines"><p><span>Товары</span><strong>{money(subtotal)}</strong></p><p><span>Доставка</span><strong>{shipping ? money(shipping) : 'Бесплатно'}</strong></p><p className="summary-total"><span>ИТОГО</span><strong>{money(subtotal+shipping)}</strong></p></div><button form="checkout-form" type="submit">ПОДТВЕРДИТЬ ЗАКАЗ</button><small className="checkout-terms">Нажимая кнопку, вы соглашаетесь с условиями публичной оферты.</small></aside>
@@ -486,6 +532,6 @@ export function App() {
   };
   return <div className="app"><Header navigate={navigate} cartCount={cart.reduce((s,x)=>s+x.qty,0)} favoriteCount={favorites.length} onCart={()=>setCartOpen(true)}/>
     {page==='home' && <Home navigate={navigate} favorites={favorites} toggleFavorite={toggleFavorite}/>} {page==='catalog' && <Catalog navigate={navigate} favorites={favorites} toggleFavorite={toggleFavorite}/>} {page==='product' && <ProductPage navigate={navigate} addToCart={addToCart} favorites={favorites} toggleFavorite={toggleFavorite}/>} {page==='favorites' && <FavoritesPage navigate={navigate} favorites={favorites} toggleFavorite={toggleFavorite}/>} {['brand','delivery','returns','offer','privacy','contacts'].includes(page) && <InformationPage type={page} navigate={navigate}/>} {page==='wholesale' && <WholesalePage navigate={navigate} favorites={favorites} toggleFavorite={toggleFavorite}/>} 
-    <Notification key={notification?.id || 'empty'} notification={notification} onClose={()=>setNotification(null)}/><CartDrawer open={cartOpen} onClose={()=>setCartOpen(false)} cart={cart} setCart={setCart} onCheckout={()=>{setCartOpen(false);setCheckoutOpen(true)}}/><CheckoutOverlay open={checkoutOpen} onClose={()=>setCheckoutOpen(false)} cart={cart} onComplete={()=>setCart([])}/>
+    <QuickContact/><Notification key={notification?.id || 'empty'} notification={notification} onClose={()=>setNotification(null)}/><CartDrawer open={cartOpen} onClose={()=>setCartOpen(false)} cart={cart} setCart={setCart} onCheckout={()=>{setCartOpen(false);setCheckoutOpen(true)}}/><CheckoutOverlay open={checkoutOpen} onClose={()=>setCheckoutOpen(false)} cart={cart} onComplete={()=>setCart([])}/>
   </div>;
 }
