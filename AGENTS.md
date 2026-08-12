@@ -16,7 +16,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - The home hero must present two paths: `Смотреть каталог` as the solid primary action and `Оптовикам` as the outlined secondary action.
 - Until the assortment expands, expose only four catalog categories everywhere: `Платья`, `Блузки`, `Жакеты`, and the combined `Юбки и брюки` category.
 - The featured collection on the home page is `Осень — Зима 2026`; keep the collection label synchronized with catalog filters.
-- Home hero copy: top delivery bar says `Доставка по Беларуси и России`; season is `Осень — Зима 2026`; supporting line is `В нашей одежде мир подстраивается.`
+- Home hero copy: top delivery bar says `Доставка по Беларуси и России`; season is `Осень — Зима 2026`; supporting line is `Женская одежда от производителя РБ`.
 - Informational pages must not use tiny body copy: keep paragraphs and lists at a comfortably readable size (about 14px on desktop and mobile).
 - Primary personal contact in informational callouts: `+375 44 790 03 59 — Ольга`.
 - Keep the quick-contact panel visually generous: its panel, spacing, icons, and text are intentionally about 20% larger than the original compact version, with near-full-width presentation on mobile.
@@ -24,3 +24,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Featured collection copy and CTA are intentionally about 20% larger than the original collection-banner typography and button sizing.
 - Newsletter and footer content, controls, typography, and spacing are intentionally about 25% larger than their original compact sizing.
 - Empty-favorites state typography and CTA label are intentionally about 24% larger than their original sizing.
+- Social links: Instagram is `https://www.instagram.com/garda_atelier?igsh=aWRocml2Z3pxbDkw`; Telegram is `https://t.me/+jDfbtw7BQg5kZGRi`. Use Telegram instead of WhatsApp in quick contact.
+- Wholesale contact area must offer both a direct call to Olga at `+375 44 790 03 59` and a short callback phone form.

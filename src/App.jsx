@@ -3,8 +3,8 @@ import {
   ArrowLeft, ArrowRight, Bag,
   Heart, List, Minus, Plus, Ruler, Truck,
   X, ArrowCounterClockwise, CoatHanger, Star, Waves, CheckCircle,
-  CaretDown, MagnifyingGlassPlus, ChatCircleDots, Phone, WhatsappLogo,
-  EnvelopeSimple,
+  CaretDown, MagnifyingGlassPlus, ChatCircleDots, Phone, TelegramLogo,
+  EnvelopeSimple, InstagramLogo,
 } from '@phosphor-icons/react';
 
 const ASSETS = `${import.meta.env.BASE_URL}assets/generated`;
@@ -129,6 +129,7 @@ const informationPages = {
     lead: 'Напишите или позвоните — поможем подобрать модель, размер и удобный способ доставки.',
     sections: [
       { title: 'Связаться с нами', bullets: ['Ольга: +375 44 790 03 59', 'Елена: +375 29 780 93 96', 'Наталья: +375 44 765 05 75', 'E-mail: garderobnaya11@gmail.com'] },
+      { title: 'Мы в социальных сетях', links: [{ label: 'Instagram · garda_atelier', href: 'https://www.instagram.com/garda_atelier?igsh=aWRocml2Z3pxbDkw' }, { label: 'Telegram · GARDA', href: 'https://t.me/+jDfbtw7BQg5kZGRi' }] },
       { title: 'Шоурум', paragraphs: ['Республика Беларусь, г. Гродно, ул. Стефана Батория, 8. Режим работы: ежедневно с 11:00 до 21:00. Примерку рекомендуем согласовать заранее.'] },
       { title: 'Реквизиты', paragraphs: ['ООО «Ла Белиццо». Регистрация от 16.09.2022 Гродненским городским исполнительным комитетом. УНП 591040919.'] },
     ],
@@ -240,7 +241,7 @@ function QuickContact() {
       <h2>МЫ РЯДОМ</h2>
       <p>Поможем подобрать размер, оформить заказ или ответим на вопрос.</p>
       <div className="quick-contact-links">
-        <a href="https://wa.me/375447900359" target="_blank" rel="noreferrer"><WhatsappLogo size={22} weight="light"/><span><strong>WhatsApp</strong><small>Написать консультанту</small></span></a>
+        <a href="https://t.me/+jDfbtw7BQg5kZGRi" target="_blank" rel="noreferrer"><TelegramLogo size={22} weight="light"/><span><strong>Telegram</strong><small>Написать консультанту</small></span></a>
         <a href="tel:+375447900359"><Phone size={22} weight="light"/><span><strong>Позвонить</strong><small>+375 44 790 03 59</small></span></a>
         <a href="mailto:garderobnaya11@gmail.com"><EnvelopeSimple size={22} weight="light"/><span><strong>E-mail</strong><small>Ответим в рабочее время</small></span></a>
       </div>
@@ -277,7 +278,7 @@ function Home({ navigate, favorites, toggleFavorite }) {
   return <>
     <section className="hero">
       <img src={`${ASSETS}/hero-editorial.webp`} alt="Новая коллекция GARDA"/>
-      <div className="hero-copy"><span>ОСЕНЬ — ЗИМА 2026</span><h1>ИСКУССТВО<br/>ОДЕВАТЬСЯ</h1><p>В нашей одежде мир подстраивается.</p><div className="hero-actions"><button className="black-button" onClick={() => navigate('catalog')}>СМОТРЕТЬ КАТАЛОГ</button><button className="hero-wholesale-button" onClick={() => navigate('wholesale')}>ОПТОВИКАМ</button></div></div>
+      <div className="hero-copy"><span>ОСЕНЬ — ЗИМА 2026</span><h1>ИСКУССТВО<br/>ОДЕВАТЬСЯ</h1><p>Женская одежда от производителя РБ</p><div className="hero-actions"><button className="black-button" onClick={() => navigate('catalog')}>СМОТРЕТЬ КАТАЛОГ</button><button className="hero-wholesale-button" onClick={() => navigate('wholesale')}>ОПТОВИКАМ</button></div></div>
     </section>
     <main className="site-width home-main">
       <section className="category-grid">{categories.map(([name, routeName, p, category]) => <button key={name} onClick={() => navigate(catalogRoute(routeName, category))}><img src={p.image} alt="" style={{objectPosition:p.position || '50% 30%'}}/><span>{name}</span></button>)}</section>
@@ -300,10 +301,10 @@ function FooterWithoutNewsletter({ navigate }) {
     ['ПОКУПАТЕЛЯМ', ['Каталог', 'catalog'], ['Доставка и оплата', 'delivery'], ['Возврат', 'returns'], ['Публичная оферта', 'offer']],
     ['О БРЕНДЕ', ['О GARDA', 'brand'], ['Оптовикам', 'wholesale'], ['Контакты', 'contacts'], ['Конфиденциальность', 'privacy']],
     ['ДОСТАВКА И ВОЗВРАТ', ['Доставка по Беларуси', 'delivery'], ['Сроки и стоимость', 'delivery'], ['Способы оплаты', 'delivery'], ['Как оформить возврат', 'returns']],
-    ['СОЦСЕТИ', ['Instagram', 'contacts'], ['Telegram', 'contacts']],
+    ['СОЦСЕТИ', ['Instagram', 'https://www.instagram.com/garda_atelier?igsh=aWRocml2Z3pxbDkw'], ['Telegram', 'https://t.me/+jDfbtw7BQg5kZGRi']],
     ['КОНТАКТЫ', ['г. Гродно, ул. Стефана Батория, 8', 'contacts'], ['+375 44 790 03 59', 'contacts'], ['+375 29 780 93 96', 'contacts'], ['garderobnaya11@gmail.com', 'contacts']],
   ];
-  return <footer className="site-width footer-compact"><div className="footer-grid">{cols.map(([h,...items])=><div key={h}><h3>{h}</h3>{items.map(([label, route])=><button onClick={() => navigate(route)} key={label}>{label}</button>)}</div>)}</div><div className="footer-bottom"><span>© 2026 GARDA. Все права защищены.</span><button onClick={() => navigate('privacy')}>Политика конфиденциальности</button><button onClick={() => navigate('offer')}>Публичная оферта</button><button onClick={() => navigate('contacts')}>Контакты</button></div></footer>;
+  return <footer className="site-width footer-compact"><div className="footer-grid">{cols.map(([h,...items])=><div key={h}><h3>{h}</h3>{items.map(([label, route])=>route.startsWith('http')?<a href={route} target="_blank" rel="noreferrer" key={label}>{label}</a>:<button onClick={() => navigate(route)} key={label}>{label}</button>)}</div>)}</div><div className="footer-bottom"><span>© 2026 GARDA. Все права защищены.</span><button onClick={() => navigate('privacy')}>Политика конфиденциальности</button><button onClick={() => navigate('offer')}>Публичная оферта</button><button onClick={() => navigate('contacts')}>Контакты</button></div></footer>;
 }
 
 function SectionTitle({ title, onClick }) { return <div className="section-title"><h2>{title}</h2><button onClick={onClick}>СМОТРЕТЬ ВСЕ</button></div>; }
@@ -448,7 +449,7 @@ function InformationPage({ type, navigate }) {
     <article className={`information-content ${type === 'offer' ? 'legal-long' : ''}`}>
       {page.sections.map((section, index) => <section key={section.title}>
         <span>{String(index + 1).padStart(2, '0')}</span>
-        <div><h2>{section.title}</h2>{section.paragraphs?.map(p => <p key={p}>{p}</p>)}{section.bullets && <ul>{section.bullets.map(item => <li key={item}>{item}</li>)}</ul>}</div>
+        <div><h2>{section.title}</h2>{section.paragraphs?.map(p => <p key={p}>{p}</p>)}{section.bullets && <ul>{section.bullets.map(item => <li key={item}>{item}</li>)}</ul>}{section.links && <div className="information-social-links">{section.links.map(link => <a href={link.href} target="_blank" rel="noreferrer" key={link.href}>{link.href.includes('instagram') ? <InstagramLogo size={22}/> : <TelegramLogo size={22}/>}<span>{link.label}</span><ArrowRight size={16}/></a>)}</div>}</div>
       </section>)}
     </article>
     <section className="information-contact"><div><span>ОСТАЛИСЬ ВОПРОСЫ?</span><h2>МЫ РЯДОМ</h2></div><p>Напишите нам на <strong>garderobnaya11@gmail.com</strong><br/>или позвоните: <a href="tel:+375447900359"><strong>+375 44 790 03 59 — Ольга</strong></a></p><button className="outline-button" onClick={() => navigate('contacts')}>ВСЕ КОНТАКТЫ</button></section>
@@ -458,10 +459,13 @@ function InformationPage({ type, navigate }) {
 
 function WholesalePage({ navigate, favorites, toggleFavorite }) {
   const wholesaleProducts = products.slice(0, 4).map((product, index) => ({ ...product, price: [123, 108, 75, 70][index] }));
+  const [callbackPhone, setCallbackPhone] = useState('');
+  const [callbackSent, setCallbackSent] = useState(false);
+  const submitCallback = event => { event.preventDefault(); if (callbackPhone.trim()) setCallbackSent(true); };
   return <main className="site-width information-page wholesale-page">
     <div className="breadcrumbs">Главная&nbsp;&nbsp;/&nbsp;&nbsp;Оптовикам</div>
     <header className="information-hero"><span>ПАРТНЁРАМ</span><h1>ОПТОВЫМ ПОКУПАТЕЛЯМ</h1><p>Коллекции GARDA для магазинов, шоурумов и профессиональных партнёров.</p></header>
-    <section className="wholesale-intro"><div><span>СОТРУДНИЧЕСТВО</span><h2>КАТАЛОГ ДЛЯ<br/>ОПТОВЫХ ПОКУПАТЕЛЕЙ</h2></div><p>Запросите актуальный оптовый прайс, размерные ряды и условия поставки. Менеджер поможет сформировать первую закупку и расскажет о доступных моделях.</p><button className="black-button" onClick={() => navigate('contacts')}>СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</button></section>
+    <section className="wholesale-intro"><div><span>СОТРУДНИЧЕСТВО</span><h2>КАТАЛОГ ДЛЯ<br/>ОПТОВЫХ ПОКУПАТЕЛЕЙ</h2></div><p>Запросите актуальный оптовый прайс, размерные ряды и условия поставки. Менеджер поможет сформировать первую закупку и расскажет о доступных моделях.</p><div className="wholesale-contact-actions"><a className="black-button wholesale-call-button" href="tel:+375447900359">СВЯЗАТЬСЯ С МЕНЕДЖЕРОМ</a><a className="wholesale-phone" href="tel:+375447900359"><Phone size={18}/>+375 44 790 03 59 · Ольга</a>{callbackSent?<p className="callback-success"><CheckCircle size={18}/>Спасибо! Ольга свяжется с вами.</p>:<form className="callback-form" onSubmit={submitCallback}><label htmlFor="wholesale-callback">ИЛИ ОСТАВЬТЕ НОМЕР</label><div><input id="wholesale-callback" type="tel" required value={callbackPhone} onChange={event=>setCallbackPhone(event.target.value)} placeholder="+375 29 000 00 00"/><button type="submit">ЖДУ ЗВОНКА</button></div></form>}</div></section>
     <div className="section-title"><h2>ВЫБРАННЫЕ МОДЕЛИ</h2><button onClick={() => navigate('catalog')}>СМОТРЕТЬ КАТАЛОГ</button></div>
     <div className="home-product-grid wholesale-grid">{wholesaleProducts.map(product => <ProductCard key={product.id} product={product} navigate={navigate} favorites={favorites} toggleFavorite={toggleFavorite}/>)}</div>
     <section className="wholesale-steps"><div><span>01</span><h3>ЗАПРОС</h3><p>Расскажите о магазине и желаемом объёме закупки.</p></div><div><span>02</span><h3>ПОДБОРКА</h3><p>Получите актуальный прайс и список доступных моделей.</p></div><div><span>03</span><h3>ПОСТАВКА</h3><p>Согласуйте оплату, комплектацию и удобную доставку.</p></div></section>
